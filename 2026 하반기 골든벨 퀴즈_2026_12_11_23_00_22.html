@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 하반기 골든벨 퀴즈</title>
+<meta name="claude:search" content="거룩한빛운정교회 초등2부 하반기 골든벨 성경 퀴즈. 24문제를 하나씩 풀고 정답과 해설을 확인한 뒤 마지막에 최종 점수를 보여 주는 객관식 및 O/X 퀴즈 앱입니다. 금색 종 모양이 있는 파란색 화면입니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef3ff;--card:#fff;--ink:#1c2550;--sub:#5a6390;--gold:#f4b11d;--goldd:#b57a00;--line:#cfd8f5;--ok:#1f8a4c;--okbg:#e2f6ea;--no:#c8324a;--nobg:#fde7ea;--sel:#dfe8ff;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10153a;--card:#1b2250;--ink:#eef1ff;--sub:#a9b2de;--gold:#f7c340;--goldd:#f7c340;--line:#34407f;--ok:#5fd592;--okbg:#17402e;--no:#ff8a9b;--nobg:#4a1f2c;--sel:#2b3a7d}}
+:root[data-theme="dark"]{--bg:#10153a;--card:#1b2250;--ink:#eef1ff;--sub:#a9b2de;--gold:#f7c340;--goldd:#f7c340;--line:#34407f;--ok:#5fd592;--okbg:#17402e;--no:#ff8a9b;--nobg:#4a1f2c;--sel:#2b3a7d}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 "Noto Sans KR",system-ui,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:640px;padding:20px 16px 40px}
+h1,h2,.big{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.brand{font-family:"Jua",sans-serif;font-size:20px;color:var(--goldd)}
+.sc{font-size:15px;color:var(--sub)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 18px}
+.qn{font-family:"Jua",sans-serif;font-size:18px;color:var(--goldd);margin:0 0 6px}
+.q{font-size:19px;font-weight:700;margin:0 0 14px;word-break:keep-all}
+.verse{background:var(--sel);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:16px;font-weight:400;word-break:keep-all}
+.art{font-size:44px;text-align:center;margin:0 0 10px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;min-height:52px;word-break:keep-all}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-family:"Jua",sans-serif;font-size:16px}
+.opt.sel{background:var(--sel);border-color:var(--gold)}
+.opt.sel .n{background:var(--gold);color:#1c2550}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.right .n{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.opt.wrong .n{background:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.ox{grid-template-columns:1fr 1fr}
+.ox .opt{justify-content:center;font-family:"Jua",sans-serif;font-size:44px;min-height:96px}
+.exp{margin-top:16px;border-radius:14px;padding:14px 16px;font-weight:400;word-break:keep-all}
+.exp b{display:block;font-family:"Jua",sans-serif;font-size:20px;font-weight:400;margin-bottom:2px}
+.exp.ok{background:var(--okbg)}.exp.ok b{color:var(--ok)}
+.exp.no{background:var(--nobg)}.exp.no b{color:var(--no)}
+.exp p{margin:4px 0 0}
+.btn{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:var(--gold);color:#1c2550;font:400 20px "Jua",sans-serif;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.hero{text-align:center}
+.bell{font-size:72px;line-height:1}
+.hero h1{font-size:34px;margin:8px 0 4px}
+.hero p{color:var(--sub);margin:4px 0}
+.score{font-family:"Jua",sans-serif;font-size:72px;color:var(--goldd);line-height:1.1;margin:6px 0}
+.rev{margin-top:20px;text-align:left}
+.rev h2{font-size:20px;margin:0 0 8px}
+.ri{border-top:1px solid var(--line);padding:10px 0;font-size:15px;font-weight:400;word-break:keep-all}
+.ri .t{font-weight:700}
+.ri span{color:var(--sub)}
+.grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.grid i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:normal 13px "Noto Sans KR";font-weight:700}
+.grid .g{background:var(--okbg);color:var(--ok)}.grid .b{background:var(--nobg);color:var(--no)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const Q=[
+{q:"다음 중 빈칸에 들어갈 단어는 무엇입니까?",v:"“오직 성령의 열매는 ( 가 )과 ( 나 )과 화평과 오래 참음과 자비와 양선과 충성과” (갈 5:22)",o:["(가) 기쁨 · (나) 온유","(가) 사랑 · (나) 희락","(가) 기쁨 · (나) 절제","(가) 사랑 · (나) 온유"],a:1,e:"성령의 열매는 사랑, 희락, 화평, 오래 참음, 자비, 양선, 충성, 온유, 절제입니다. 맨 앞의 두 열매가 사랑과 희락이에요."},
+{q:"갈라디아서 성경책은 누가 적은 하나님의 말씀일까요?",o:["이현규 전도사","사도 바울","베드로","아브라함"],a:1,e:"갈라디아서는 사도 바울이 갈라디아 지역 교회들에게 쓴 편지입니다."},
+{q:"베드로가 시몬의 집에 있을 때 초대한 이방인 장군이 있습니다. 이 사람의 이름은 무엇입니까?",o:["고넬료","교넬료","공넹료","곱넵룝"],a:0,e:"로마 군대의 백부장 고넬료입니다. 하나님은 베드로를 통해 이방인 고넬료의 집에도 복음이 전해지게 하셨어요 (행 10장)."},
+{q:"고넬료의 직업은 백부장이다.",ox:1,a:0,e:"맞아요! 고넬료는 로마 군대에서 군인 100명을 이끄는 백부장이었습니다."},
+{q:"성경은 약 40명의 사람들이 기록하였다.",ox:1,a:0,e:"맞아요! 왕, 어부, 의사, 선지자 등 약 40명이 성령님의 감동을 받아 기록했습니다."},
+{q:"성경은 약 1000년 동안 기록하였다.",ox:1,a:1,e:"성경은 약 1600년 동안 기록되었어요. 그래서 정답은 X입니다."},
+{q:"성경이 처음 기록되었을 때 3가지 언어로 기록되었다.",ox:1,a:0,e:"맞아요! 히브리어, 아람어, 헬라어(그리스어) 3가지 언어로 기록되었습니다."},
+{q:"다음 중 빈칸에 들어갈 단어는 무엇입니까?",v:"“모든 성경은 하나님의 ( )으로 된 것으로 교훈과 책망과 바르게 함과 의로 교육하기에 유익하니” (딤후 3:16)",o:["눈물","숨","감동","기쁨"],a:2,e:"모든 성경은 하나님의 감동으로 기록되었습니다. 하나님이 사람들에게 마음을 주셔서 쓰게 하셨다는 뜻이에요."},
+{q:"마틴 루터가 종교개혁을 일으켰을 때 천주교에서 죄를 없애 주는 종이로 판 것은 무엇입니까?",o:["지워죄부","사죄부","죄면부","면죄부"],a:3,e:"면죄부입니다. 루터는 돈으로 죄를 용서받을 수 없고, 오직 믿음으로 구원받는다고 외쳤어요."},
+{q:"다음 그림은 예수님의 비유 이야기로 이웃 사랑을 말씀하신 이야기입니다. 다음 비유는 무엇일까요?",art:"🫏",o:["탕자의 비유","선한 사마리아인의 비유","잃어버린 양의 비유","씨 뿌리는 자의 비유"],a:1,e:"강도 만난 사람을 사마리아 사람이 나귀에 태워 여관으로 데려가 돌봐 준 이야기입니다 (눅 10장). 예수님은 “가서 너도 이와 같이 하라”고 하셨어요."},
+{q:"다음 단어의 뜻은 무엇입니까?  「옥중서신」",o:["사도 바울이 감옥 밖에서 쓴 편지","사도 바울이 감옥 안에서 쓴 편지","사도 바울이 안디옥교회에서 쓴 편지","사도 바울이 고린도교회에서 쓴 편지"],a:1,e:"옥중서신은 바울이 감옥에 갇혀 있을 때 쓴 편지들(에베소서, 빌립보서, 골로새서, 빌레몬서)입니다."},
+{q:"대림절은 어떤 절기를 기다리며 예수님을 알아가는 절기인가요?",o:["추수감사절","성탄절","부활절","사순절"],a:1,e:"대림절(待臨節)은 성탄절 전 4주 동안 아기 예수님이 오심을 기다리는 절기입니다."},
+{q:"안디옥 교회에서는 예수님을 믿는 사람들에게 붙여진 특별한 별명이 있었습니다. 오늘날까지 예수님을 믿는 사람을 부르는 그 별명은 무엇입니까?",o:["스님","그리스도인","동자승","신부님"],a:1,e:"안디옥에서 제자들이 처음으로 “그리스도인”이라 불렸습니다 (행 11:26). ‘작은 그리스도’라는 뜻이에요."},
+{q:"다음 중 빈칸에 들어갈 단어는 무엇입니까?",v:"“…그리스도이심을 믿게 하려 함이요 또 너희로 믿고 그 이름을 힘입어 ( )을 얻게 하려 함이니라” (요 20:31)",o:["사랑","기쁨","은혜","생명"],a:3,e:"예수님을 믿고 그 이름을 힘입으면 생명을 얻습니다 (요 20:31)."},
+{q:"성령의 열매는 우리가 누구와 붙어 있을 때 자연스레 맺어지는 열매인가요?",o:["예수님","율법","제사","마리아"],a:0,e:"예수님은 포도나무, 우리는 가지입니다. 예수님께 붙어 있을 때 성령의 열매를 맺어요 (요 15장)."},
+{q:"마태복음 1장 1절에 예수님의 계보에 처음 등장한 사람의 이름은 무엇입니까?",o:["아담","다윗","아브라함","이삭"],a:2,e:"마태복음 1장 1절은 “아브라함과 다윗의 자손 예수 그리스도의 계보”로 시작하고, 계보는 아브라함에서 출발합니다. 아담은 누가복음의 계보에 나와요."},
+{q:"마태복음에 나오는 예수님의 계보에는 여성이 등장한다.",ox:1,a:0,e:"맞아요! 다말, 라합, 룻, 우리야의 아내(밧세바), 마리아가 등장합니다."},
+{q:"마태복음에 나오는 예수님의 계보에는 예수님은 다윗의 조상으로 기록되어 있다.",ox:1,a:1,e:"예수님은 다윗의 조상이 아니라 다윗의 자손(후손)으로 기록되어 있어요. 그래서 정답은 X입니다."},
+{q:"아기 예수님을 품은 여인의 이름은 요셉이다.",ox:1,a:1,e:"아기 예수님을 품은 여인은 마리아입니다. 요셉은 마리아의 약혼자였어요."},
+{q:"“보라 처녀가 잉태하여 아들을 낳을 것이요 그의 이름은 임마누엘이라 하리라 하셨으니 이를 번역한즉 하나님이 우리와 함께 계시다 함이라”는 마태복음에 적힌 하나님의 말씀이다.",ox:1,a:0,e:"맞아요! 마태복음 1장 23절의 말씀입니다."},
+{q:"다음 단어의 뜻은 무엇입니까?  「임마누엘」",o:["하나님이 우리와 함께 계시다","하나님이 우리와 계시다가 사라지셨다","하나님이 우리를 사랑하신다","하나님이 우리를 기뻐하신다"],a:0,e:"임마누엘은 “하나님이 우리와 함께 계시다”라는 뜻입니다."},
+{q:"대림절 초는 총 (가)가지로 초마다 뜻을 갖고 있습니다. 첫 번째 초는 (나)으로, 예수님은 (나)으로 오심을 알아가는 시간을 가집니다. 빈칸에 알맞은 것은 무엇입니까?",o:["(가) 네 · (나) 기쁨","(가) 두 · (나) 소망","(가) 네 · (나) 소망","(가) 세 · (나) 기쁨"],a:2,e:"대림절 초는 4개이고, 첫 번째 초는 소망을 의미합니다."},
+{q:"다음 빈칸에 알맞은 말은 무엇입니까?",v:"“보라 처녀가 잉태하여 아들을 낳을 것이요 그의 이름은 ( )이라 하리라 하셨으니 이를 번역한즉 하나님이 우리와 함께 계시다 함이라”는",o:["임마누엘","그리스도","임마뉴엘","임마누앨"],a:0,e:"함께 계신다는 뜻의 이름은 임마누엘입니다."},
+{q:"다음 그림은 열 명의 사람들을 고치신 예수님의 이야기입니다. 이 사람들이 걸린 질병은 무엇일까요?",art:"🙏",o:["나병(한센병)","열병","중풍","눈병"],a:0,e:"예수님은 나병(한센병)에 걸린 열 명을 고쳐 주셨어요 (눅 17:11-19). 그중 돌아와 감사한 사람은 단 한 명, 사마리아 사람이었답니다."}
+];
+const app=document.getElementById('app');
+let i=0,sel=null,done=false,score=0,res=[];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function start(){i=0;sel=null;done=false;score=0;res=Q.map(()=>null);intro()}
+function intro(){
+ app.innerHTML=`<div class="card hero"><div class="bell">🔔</div><h1>2026 하반기 골든벨</h1><p>거룩한빛운정교회 초등2부</p><p>총 ${Q.length}문제 · 보기를 고르고 정답을 확인해요</p><button class="btn" id="go">퀴즈 시작</button></div>`;
+ document.getElementById('go').onclick=show;
+}
+function show(){
+ const q=Q[i];
+ let h=`<div class="top"><span class="brand">골든벨 🔔</span><span class="sc">${i+1} / ${Q.length} · 현재 ${score}점</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="card"><p class="qn">Q${i+1}</p>`;
+ if(q.art)h+=`<div class="art" aria-hidden="true">${q.art}</div>`;
+ h+=`<p class="q">${esc(q.q)}</p>`;
+ if(q.v)h+=`<div class="verse">${esc(q.v)}</div>`;
+ const opts=q.ox?["O","X"]:q.o;
+ h+=`<div class="opts${q.ox?' ox':''}" role="group" aria-label="보기">`;
+ opts.forEach((t,k)=>{h+=`<button class="opt" data-k="${k}"><span class="n">${q.ox?(k?'✕':'○'):k+1}</span>${q.ox?'':`<span>${esc(t)}</span>`}</button>`});
+ h+=`</div><div id="fb"></div><button class="btn" id="act" disabled>정답 확인</button></div>`;
+ app.innerHTML=h;
+ sel=null;done=false;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;sel=+b.dataset.k;app.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));document.getElementById('act').disabled=false});
+ document.getElementById('act').onclick=act;
+}
+function act(){
+ const q=Q[i],btn=document.getElementById('act');
+ if(!done){
+  done=true;const ok=sel===q.a;if(ok)score++;res[i]=sel;
+  app.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.k;b.disabled=true;b.classList.remove('sel');if(k===q.a)b.classList.add('right');else if(k===sel)b.classList.add('wrong')});
+  const ans=q.ox?(q.a?'X':'O'):`${q.a+1}번 ${q.o[q.a]}`;
+  document.getElementById('fb').innerHTML=`<div class="exp ${ok?'ok':'no'}" role="status"><b>${ok?'정답이에요! 🎉':'아쉬워요 😢'}</b><p>정답: ${esc(ans)}</p><p>${esc(q.e)}</p></div>`;
+  btn.textContent=i===Q.length-1?'최종 점수 보기':'다음 문제';
+  document.querySelector('.sc').textContent=`${i+1} / ${Q.length} · 현재 ${score}점`;
+  btn.scrollIntoView({block:'nearest',behavior:'smooth'});
+ }else{ if(i===Q.length-1)finish();else{i++;show();window.scrollTo(0,0)} }
+}
+function finish(){
+ const pct=Math.round(score/Q.length*100);
+ const msg=pct===100?'만점! 골든벨을 울렸어요! 🔔':pct>=80?'대단해요! 성경 박사예요 🌟':pct>=60?'잘했어요! 조금만 더 도전해요 👍':'괜찮아요, 다시 풀면 더 잘할 수 있어요 💪';
+ const wrong=Q.map((q,k)=>[q,k]).filter(([q,k])=>res[k]!==q.a);
+ let h=`<div class="card hero"><div class="bell">🔔</div><h1>최종 점수</h1><div class="score">${score}<span style="font-size:32px"> / ${Q.length}</span></div><p class="big" style="font-size:22px">${msg}</p><div class="grid">${Q.map((q,k)=>`<i class="${res[k]===q.a?'g':'b'}">${k+1}</i>`).join('')}</div>`;
+ if(wrong.length){h+=`<div class="rev"><h2>틀린 문제 다시 보기 (${wrong.length})</h2>`;wrong.forEach(([q,k])=>{const ans=q.ox?(q.a?'X':'O'):q.o[q.a];h+=`<div class="ri"><div class="t">Q${k+1}. ${esc(q.q)}</div><div>정답: ${esc(ans)}</div><span>${esc(q.e)}</span></div>`});h+=`</div>`}
+ h+=`<p style="color:var(--sub);font-size:15px;margin:18px 0 0">수고하셨습니다. 문제는 말씀 공부, 2부 순서 공부에 추가로 나올 예정입니다.</p><button class="btn" id="re">처음부터 다시 풀기</button></div>`;
+ app.innerHTML=h;document.getElementById('re').onclick=start;window.scrollTo(0,0);
+}
+start();
+</script>
+</body>
+</html>
